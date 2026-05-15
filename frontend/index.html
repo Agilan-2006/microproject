@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Academic Analytics</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background elements for glass effect -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="container">
+      
+      <!-- LOGIN SECTION -->
+      <div id="loginSection" class="glass-panel">
+        <div class="glass-subtitle">System Access</div>
+        <h2 class="glass-title">Authenticate</h2>
+        
+        <select id="role" class="glass-input">
+          <option value="faculty">Faculty</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <input type="text" id="username" class="glass-input" placeholder="Username" />
+        <input type="password" id="password" class="glass-input" placeholder="Password" />
+
+        <button onclick="login()" class="glass-btn">Log In</button>
+      </div>
+
+      <!-- MAIN APP SECTION -->
+      <div id="mainApp" style="display: none">
+        <div class="glass-panel">
+          <div class="header-action">
+            <h1 class="glass-title">Academic Analytics</h1>
+            <button onclick="logout()" class="glass-btn btn-small">Logout</button>
+          </div>
+
+          <form
+            id="uploadSection"
+            onsubmit="
+              event.preventDefault();
+              uploadExcel();
+            "
+          >
+            <input type="file" id="fileInput" class="glass-input" />
+            <button type="submit" class="glass-btn">Upload Data</button>
+          </form>
+
+          <div id="loader" class="loader hidden"></div>
+
+          <div id="resultSection" class="table-container"></div>
+          
+          <div class="chart-container">
+            <canvas id="chartCanvas"></canvas>
+          </div>
+
+          <hr class="glass-hr" />
+
+          <h2 class="glass-title">AI Assistant</h2>
+          <div class="chat-wrapper">
+             <div class="chat-input-row">
+               <input type="text" id="aiQuestion" class="glass-input" placeholder="Ask a question..." />
+               <button onclick="askAI()" class="glass-btn btn-ask">Ask</button>
+             </div>
+             
+             <!-- Preset Quick Prompts -->
+             <div class="chip-container">
+               <button class="glass-chip" onclick="askPreset('What is the overall class performance?')">Overall Perf</button>
+               <button class="glass-chip" onclick="askPreset('Who is the top student?')">Top Student</button>
+               <button class="glass-chip" onclick="askPreset('Which students are at risk?')">At Risk</button>
+               <button class="glass-chip" onclick="askPreset('What is the weakest course outcome?')">Weakest CO</button>
+               <button class="glass-chip" onclick="askPreset('Which PO is stronger?')">Compare PO</button>
+             </div>
+
+             <div id="aiResponse" class="glass-chat-box"></div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
